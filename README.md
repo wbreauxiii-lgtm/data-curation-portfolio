@@ -57,6 +57,14 @@ Folders are numbered in the order the work was done, so the sequence shows how t
 
 ---
 
+---
+
+## A note on file formats
+
+Every document appears twice. The **`.md`** version renders in your browser, so you can read it without downloading anything. The **`.docx`** or **`.xlsx`** beside it is the formatted original, for anyone who wants to print or edit it. Notebooks (`.ipynb`) and data (`.csv`) render natively on GitHub.
+
+The links in each folder point at the version that renders.
+
 ## Licence and attribution
 
 Work in this repository is mine unless stated otherwise. Datasets referenced belong to their publishers and each folder records the licence that applies.

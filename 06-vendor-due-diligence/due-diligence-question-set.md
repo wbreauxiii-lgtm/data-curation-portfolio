@@ -1,6 +1,6 @@
 # Dataset Due Diligence Question Set
 
-**Use before adopting any dataset you did not build.**
+# Use before adopting any dataset you did not build.
 
 Work top to bottom. Any question you cannot answer is a risk you are accepting whether or not you have noticed it. Write the unanswered ones down; that list is the deliverable, not this checklist.
 

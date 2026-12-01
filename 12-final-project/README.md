@@ -1,6 +1,6 @@
 # Final project: a benchmark rebuilt so its limits travel with it
 
-**Start with `write-up.docx` if you want this in plain language with no jargon.**
+**Start with `write-up.md` if you want this in plain language with no jargon.**
 
 ## The problem
 
@@ -31,12 +31,12 @@ The clearest case: **Black women hold 2,308 records**, which sounds like plenty.
 
 ## Files
 
-- `write-up.docx` - plain language, start here
-- `blueprint.docx` - the plan, written before the build
+- `write-up.md` - plain language, start here
+- `blueprint.md` - the plan, written before the build
 - `notebook.ipynb` - the full pipeline, runs top to bottom, with outputs
-- `data-sheet.docx` - complete documentation record
-- `validation-record.docx` - what was checked and what was found, with counts
-- `governance-plan.docx` - rules for holding and distributing it
+- `data-sheet.md` - complete documentation record
+- `validation-record.md` - what was checked and what was found, with counts
+- `governance-plan.md` - rules for holding and distributing it
 - `package/` - the release itself
 
 ## Source and licence

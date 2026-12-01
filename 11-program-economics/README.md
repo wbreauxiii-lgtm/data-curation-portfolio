@@ -11,6 +11,6 @@
 **The memo.** Being told to halve a budget is not an invitation to argue. It is an invitation to document precisely what risk is being accepted and propose a better version of the same cut. The memo names three specific checks that would be dropped and what each one has already caught, then proposes reducing output rather than reducing review depth: five datasets checked properly beats eight checked badly.
 
 **Files**
-- `cost-model.xlsx` - every number carries a stated assumption; the two lines the template omitted are added and flagged
-- `business-case-brief.docx` - one page
-- `budget-reduction-memo.docx` - one page, 471 words
+- `cost-model.md` - every number carries a stated assumption; the two lines the template omitted are added and flagged
+- `business-case-brief.md` - one page
+- `budget-reduction-memo.md` - one page, 471 words

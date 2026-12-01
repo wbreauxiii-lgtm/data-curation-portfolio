@@ -11,5 +11,5 @@
 **Note on a later correction.** A figure in this plan was computed on part of the dataset rather than all of it, and the conclusion I drew from it turned out to be wrong when I later used the complete data. That correction is documented in `12-final-project/validation-record.docx` and in `REFLECTIONS.md`. I have left this document as submitted rather than quietly fixing it.
 
 **Files**
-- `curation-plan.docx`
+- `curation-plan.md`
 - `pilot.ipynb`

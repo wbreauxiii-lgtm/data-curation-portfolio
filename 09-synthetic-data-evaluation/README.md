@@ -13,5 +13,5 @@
 The real reason is harder to argue with: **190 real people cannot be made to carry 2,187 rows of information.** Synthesis redistributes information that already exists. It does not create information that was never collected.
 
 **Files**
-- `evaluation.docx` - the full evaluation including the prediction I got wrong
+- `evaluation.md` - the full evaluation including the prediction I got wrong
 - `synthetic-data.ipynb` - the generator, with its four assumptions stated

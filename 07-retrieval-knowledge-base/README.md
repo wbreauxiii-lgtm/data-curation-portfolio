@@ -9,5 +9,5 @@
 **A mistake worth recording.** My first chunking filter had a minimum length threshold that silently deleted every short chunk, including the ones holding reference numbers. The system then could not answer questions about them and the logs showed nothing wrong. I lowered the threshold and made the drop count visible, which is the real fix: not the threshold, but the fact that nothing had reported the deletion.
 
 **Files**
-- `retrieval-analysis.docx`
+- `retrieval-analysis.md`
 - `knowledge-base.ipynb`

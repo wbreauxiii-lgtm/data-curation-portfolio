@@ -9,5 +9,5 @@
 **The second finding.** Once encoded properly, the missing values were not evenly spread. Occupation was missing more often for women than men, and more often for every non-White group than for White respondents. That matters because the standard response to missing data is to drop those rows, which removes some groups faster than others.
 
 **Files**
-- `quality-audit.docx` - the written audit
+- `quality-audit.md` - the written audit
 - `quality-audit.ipynb` - the code behind every figure in it

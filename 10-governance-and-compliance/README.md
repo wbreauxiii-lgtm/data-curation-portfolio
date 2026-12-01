@@ -15,4 +15,4 @@
 *Six things I could not resolve*, each routed to a named role. Including whether the statutory confidentiality covering the original survey respondents extends to a research extract, which I still cannot answer.
 
 **Files**
-- `governance-plan.docx`
+- `governance-plan.md`

@@ -11,5 +11,5 @@ I check the licence before the design now. It is the cheapest check in the proce
 **The measurement trap.** The pipeline reported `Extracted 14 of 14. Failed: 0`. Completely true and completely useless: it counted what it found, never what it should have found. A success rate computed against your own output is not a success rate.
 
 **Files**
-- `transformation-record.docx` - four versions, what changed, and the sourcing decision
+- `transformation-record.md` - four versions, what changed, and the sourcing decision
 - `extraction-pipeline.ipynb`

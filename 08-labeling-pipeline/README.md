@@ -11,6 +11,6 @@
 The lesson generalises: before concluding that people disagree, confirm they were looking at the same thing.
 
 **Files**
-- `pipeline-design.docx` - platform selection, guidelines, QA mechanisms, disagreement analysis
+- `pipeline-design.md` - platform selection, guidelines, QA mechanisms, disagreement analysis
 - `annotation-guidelines-v1.txt` and `-v1-1.txt` - before and after the pilot
-- `labeling-cost-model.xlsx` - costed from the measured 2.4 minutes per item
+- `labeling-cost-model.md` - costed from the measured 2.4 minutes per item
