@@ -1,0 +1,9 @@
+defect_id,field,severity,defect,evidence,effect
+D01,all,high,Missing values stored as the character '?',"6,465 '?' tokens in source; isna() reports 0 unless na_values is set",Profiling and documentation report the data complete when it is not
+D02,"occupation, workclass, native_country",high,Missingness is not evenly distributed across groups,occupation missing 7.86% Female vs 4.7% Male; above the White rate for every non-White group,Dropping incomplete rows changes who the dataset represents
+D03,sex,high,"Composition is a product of the extraction filter, not of sampling",33.15% Female against roughly 51% of the 1994 population; extraction requires HRSWK>0,Population-level claims about women drawn from this file are unsupportable
+D04,"age, hours_per_week, capital_gain",medium,Values are top-coded,"age==90: 55, hours==99: 137, capital_gain==99999: 244","Maxima, variance and skew in these fields are artefacts of disclosure control"
+D05,race,high,A routine dropna removes groups at unequal rates,"removal by race: White 6.85%, Black 9.75%, Asian-Pac-Islander 14.22%, Amer-Indian-Eskimo 7.45%, Other 13.05%",A standard cleaning step silently reshapes group composition
+D06,income,medium,Label carries a trailing period in adult.test only,"16,281 of 16,281 test rows end with '.'",Naive concatenation of the two halves yields four label classes instead of two
+D07,row identity,medium,Source has no identifier column,No ID field among the 14 documented features,No record traces to a 1994 respondent; subject rights cannot be exercised
+D08,race x sex,high,Several groups cannot support the per-group claims this benchmark is used for,9 of 17 groups and intersections exceed a 10 point half-width on recall; Other/Female has 3 positive cases in the eval split,Fairness claims made on those groups are unsupportable regardless of the model

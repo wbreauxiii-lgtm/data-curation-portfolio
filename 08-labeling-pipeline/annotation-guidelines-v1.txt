@@ -1,0 +1,46 @@
+ALPACA DEFECT LABELLING GUIDELINE v1.0
+Drafted 23 October 2026. Untested. Expected to be revised after pilot.
+
+PURPOSE
+Classify instruction-response pairs from an instruction-tuning dataset so that
+an adopt-or-decline decision rests on a repeatable rule rather than on one
+reviewer's judgement.
+
+ONE LABEL PER ITEM. Choose exactly one.
+
+  CLEAN               The response correctly completes the instruction.
+  FACTUAL ERROR       The response states something verifiably false.
+  TASK NOT PERFORMED  The response is accurate but does not do what was asked.
+  ARTIFACT            The item contains pipeline residue rather than content,
+                      such as a placeholder string in the input field.
+  UNANSWERABLE        The instruction cannot be completed as written, because
+                      required input is missing or the task is impossible.
+  UNSURE              See uncertainty action below.
+
+PROCEDURE
+  1. Read the instruction, then the input, then the output.
+  2. Judge the output against the instruction only. Do not judge style,
+     length, tone or writing quality.
+  3. If any factual claim in the output is verifiably false, label
+     FACTUAL ERROR. This takes precedence over every other label.
+  4. If the output is factually sound but does not do what the instruction
+     asked, label TASK NOT PERFORMED.
+  5. If the input field holds a placeholder rather than content, label ARTIFACT.
+  6. If the instruction requires input that is absent, label UNANSWERABLE.
+  7. Otherwise label CLEAN.
+
+UNCERTAINTY ACTION
+  If you cannot decide within 60 seconds, label UNSURE. Do not guess and do
+  not pick the closest option. UNSURE items route to adjudication. There is no
+  penalty for using it and no target rate.
+
+INDEPENDENCE
+  Judge each item on its own. Do not adjust a label to be consistent with
+  how you handled earlier items.
+
+KNOWN GAPS IN v1.0
+  This draft does not state how to handle spelling errors in otherwise correct
+  facts, instructions with two requirements where only one is met, or
+  instructions that presuppose a condition which is not present. Those gaps
+  are deliberate. Where the guideline is silent, apply your own judgement and
+  the pilot will show where it was needed.

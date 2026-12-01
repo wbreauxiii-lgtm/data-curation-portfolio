@@ -1,0 +1,18 @@
+dimension,group,n_total,n_positive,n_eval,n_eval_positive,ci_halfwidth_rate_pts,ci_halfwidth_recall_pts,cell_too_small,supports_rate_claim,supports_recall_claim
+race,Other,406,50,102,13,9.53,23.88,False,True,False
+race,Amer-Indian-Eskimo,470,55,117,14,8.91,23.2,False,True,False
+race,Asian-Pac-Islander,1519,409,380,102,5.0,9.53,False,True,True
+race,Black,4685,566,1171,141,2.86,8.14,False,True,True
+race,White,41762,10607,10441,2652,0.96,1.9,False,True,True
+race x sex,Other / Female,155,11,39,3,14.97,37.47,False,False,False
+race x sex,Amer-Indian-Eskimo / Female,185,15,46,4,13.88,35.0,False,False,False
+race x sex,Other / Male,251,39,63,10,11.99,26.34,False,False,False
+race x sex,Amer-Indian-Eskimo / Male,285,40,71,10,11.33,26.34,False,False,False
+race x sex,Asian-Pac-Islander / Female,517,69,129,17,8.5,21.47,False,True,False
+race x sex,Asian-Pac-Islander / Male,1002,340,251,85,6.14,10.4,False,True,False
+race x sex,Black / Female,2308,132,577,33,4.07,16.15,False,True,False
+race x sex,Black / Male,2377,434,594,108,4.01,9.27,False,True,True
+race x sex,White / Female,13027,1542,3257,386,1.72,4.96,False,True,True
+race x sex,White / Male,28735,9065,7184,2266,1.16,2.06,False,True,True
+sex,Female,16192,1769,4048,443,1.54,4.64,False,True,True
+sex,Male,32650,9918,8163,2479,1.08,1.97,False,True,True

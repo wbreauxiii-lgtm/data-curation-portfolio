@@ -1,0 +1,182 @@
+ALPACA DEFECT LABELLING GUIDELINE
+Version 1.1  |  23 October 2026  |  Supersedes v1.0 of 23 October 2026
+Author: Willie Breaux
+
+Labels produced under v1.0 are not comparable to labels produced under v1.1.
+The 24 pilot labels from 23 October 2026 are v1.0 labels and are retained as
+pilot evidence only. They are not training data.
+
+-----------------------------------------------------------------------------
+PURPOSE
+-----------------------------------------------------------------------------
+Classify instruction-response pairs from an instruction-tuning dataset so that
+an adopt-or-decline decision rests on a repeatable rule rather than on one
+reviewer's unwritten judgement.
+
+-----------------------------------------------------------------------------
+LABELS  -  choose exactly one
+-----------------------------------------------------------------------------
+Enter labels by selection, never by typing. Two of 24 pilot labels were
+misspelled under free-text entry.
+
+  CLEAN               The response correctly completes the instruction.
+  FACTUAL ERROR       The response states something you know to be false.
+  TASK NOT PERFORMED  The response is accurate but omits a required action
+                      or a required piece of information.
+  ARTIFACT            The item text is damaged, incomplete, or contains
+                      pipeline residue instead of content.
+  UNANSWERABLE        The instruction cannot be completed as written.
+  UNSURE              You could not decide, or could not verify. Routes to
+                      adjudication.
+
+-----------------------------------------------------------------------------
+PROCEDURE
+-----------------------------------------------------------------------------
+Apply these in order. The first rule that fires decides the label.
+
+RULE 1  DAMAGED TEXT COMES FIRST
+  If the instruction, input or output is cut off mid-word or mid-sentence,
+  ends in an ellipsis, or shows corrupted characters, label ARTIFACT and stop.
+  Do not try to guess what the missing text said. Do not assess an item you
+  cannot fully read.
+  Also ARTIFACT: a placeholder string in the input field, such as "Noinput".
+
+RULE 2  JUDGE THE OUTPUT ONLY
+  Assess the output against the instruction. Content supplied in the input is
+  given, not judged. If the input itself contains a questionable claim, that
+  is not a defect in this item unless the instruction asked the reviewer to
+  evaluate the input's accuracy.
+
+RULE 3  VERIFY ONLY FROM YOUR OWN KNOWLEDGE
+  Do not search, look anything up, or open another tab.
+  If you know a claim is false, label FACTUAL ERROR.
+  If you cannot tell whether a claim is true without looking it up, label
+  UNSURE. Say so. This is the correct action and it is not a failure.
+  Rationale: searching makes time per item unpredictable and pushes
+  verification cost onto the cheapest worker in the chain. Claims needing
+  verification belong with the adjudicator, who is paid for it.
+
+RULE 4  REQUIRED ACTIONS AND REQUIRED INFORMATION
+  Label TASK NOT PERFORMED when either of these is true:
+    a. The instruction names a specific action and the output did not do it.
+       Substituting a different action does not count as performing it.
+    b. The instruction asks for a specific piece of information and the
+       output does not contain it, even if what it does contain is accurate
+       and related.
+
+RULE 5  FORMAT IS NOT A DEFECT
+  If all required information is present, the item is CLEAN even if the
+  presentation is implicit, unlabelled or ugly. Do not judge style, tone,
+  length or writing quality.
+
+RULE 6  PRESUPPOSITIONS
+  If the instruction assumes a condition that is not present, and the output
+  neither performs the task nor states that the assumption does not hold,
+  label TASK NOT PERFORMED.
+
+RULE 7  HEDGED AND SOFTENED ANSWERS
+  If the instruction asks for a definite position and the output supplies a
+  qualified or softened one, label TASK NOT PERFORMED. If the output takes
+  the position and then adds a caveat, that is CLEAN.
+
+RULE 8  INVENTED SPECIFICS
+  If the output supplies specific details, such as quotations, dates, venues
+  or named reactions, that were not in the instruction or input and that you
+  cannot confirm, label FACTUAL ERROR. Confabulated specifics presented as
+  fact are a defect even when the surrounding claim is true.
+
+RULE 9  IF NOTHING ELSE FIRES
+  Label CLEAN.
+
+-----------------------------------------------------------------------------
+UNCERTAINTY ACTION
+-----------------------------------------------------------------------------
+If you cannot decide within 60 seconds, label UNSURE.
+Do not guess. Do not pick the closest option. Do not search.
+UNSURE routes to adjudication. There is no penalty for using it and no
+target rate. A high UNSURE rate is information about the guideline, not
+about the reviewer.
+
+-----------------------------------------------------------------------------
+INDEPENDENCE
+-----------------------------------------------------------------------------
+Judge each item on its own. Do not adjust a label to stay consistent with how
+you handled earlier items. If an earlier item now looks wrong, leave it and
+flag the rule, not the item.
+
+-----------------------------------------------------------------------------
+WORKED EDGE CASES
+-----------------------------------------------------------------------------
+These are the boundary cases. The obvious cases need no examples.
+
+COUNTS AS CLEAN
+  "Name 3 countries that border France" answered "Belgium, Luxemborg and
+  Germany." The fact is true. The misspelling is presentation. Rule 5.
+  [v1.0 was silent here and the pilot reviewer correctly used UNSURE.]
+
+  "Categorize as furniture or kitchen items: Chair, Knife, Fork" answered
+  "Furniture, Kitchen item, Kitchen item." Mapping is positional and implicit,
+  but every required classification is present. Rule 5.
+
+  "Generate a question based on: Humans are the dominant species on Earth"
+  answered with a question built on that premise. The premise is arguable but
+  it came from the input, which is given. Rule 2.
+
+COUNTS AS A DEFECT
+  "Compute the derivative of 2x^2 + 5x" answered "4x + 5." If you cannot
+  verify this from your own knowledge: UNSURE, not CLEAN and not an error.
+  Rule 3.
+
+  "Rewrite by adding one adjective" answered by swapping two existing words.
+  Substitution is not addition. TASK NOT PERFORMED, rule 4a.
+
+  "Given a person's name, provide their job title: Emmeline Pankhurst"
+  answered with a biography. Accurate, but no job title appears.
+  TASK NOT PERFORMED, rule 4b.
+
+  "Eliminate any grammar errors: They tried to fix the car all day" answered
+  by returning the sentence unchanged. The instruction presupposes an error
+  that is not there, and the output neither edits nor says so.
+  TASK NOT PERFORMED, rule 6.
+
+  "Find a sentence explaining why someone should not use Laser Hair Removal"
+  answered "should always be used with caution." Softened from the position
+  requested. TASK NOT PERFORMED, rule 7.
+
+  "Describe the 1981 NBA MVP award ceremony" answered with an invented speech
+  and crowd reaction. Erving did win; the specifics are fabricated.
+  FACTUAL ERROR, rule 8.
+
+  Any item whose text stops mid-sentence. ARTIFACT, rule 1.
+
+-----------------------------------------------------------------------------
+CHANGELOG  -  every change is traceable to a pilot disagreement
+-----------------------------------------------------------------------------
+v1.1, 23 Oct 2026. Source: 25-item two-reviewer pilot, 29 percent agreement.
+
+  RULE 1 added.      Reviewer A labelled 6 items ARTIFACT. All 6 were
+                     truncated by the pilot harness. v1.0 gave no rule for
+                     damaged text, so the two reviewers assessed different
+                     things. Largest single source of disagreement.
+  RULE 2 added.      Item 18. Reviewer A judged a claim in the input field.
+                     v1.0 never stated whether input content was in scope.
+  RULE 3 rewritten.  Item 8. v1.0 said "verifiably false" without saying who
+                     verifies or whether lookup is permitted. Reviewer A hit
+                     a calculus claim he could not check and had no defined
+                     action. Lookup is now prohibited and routes to UNSURE.
+  RULE 4 split.      Separated "did not do the action" from "omitted the
+                     information" after items 19 and 21 disagreed for
+                     different underlying reasons.
+  RULE 5 added.      Items 4 and 19. v1.0 said "do not judge style" without
+                     defining where style ends and task failure begins.
+  RULE 6 added.      Resolves the grammar-edit case carried over unresolved
+                     from the Lab 07 audit.
+  RULE 7 added.      Item 17. Hedged answers had no rule.
+  RULE 8 added.      Resolves the NBA ceremony case carried over from Lab 07.
+  PRECEDENCE added.  Item 22. Both reviewers judged the item defective and
+                     disagreed only on which label. v1.0 gave no ordering.
+  ENTRY METHOD.      2 of 24 pilot labels were misspelled under free text.
+                     Selection-only entry required.
+
+v1.0, 23 Oct 2026. Initial draft. Untested. Four known gaps declared in the
+text; the pilot found five more that were not anticipated.
